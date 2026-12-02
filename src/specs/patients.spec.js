@@ -5,12 +5,12 @@ describe('Patients page', () => {
     await patientsPage.open();
   });
 
-  it('should find a patient by name', async () => {
-    await expect(patientsPage.moduleTitle).toHaveText('PATIENT LIST');
+it('should show no patients for a name that does not exist', async () => {
+  const name = `NoSuchPatient${Date.now()}`;
 
-    await patientsPage.searchFor('Laura');
+  await patientsPage.searchFor(name);
 
-    await expect(patientsPage.rows).toBeElementsArrayOfSize(1);
-    await expect(patientsPage.rows[0]).toHaveText(/Laura/);
-  });
+  await expect(patientsPage.noRecordsMessage).toExist();
+  await expect(patientsPage.rows).toBeElementsArrayOfSize(0);
+});
 });

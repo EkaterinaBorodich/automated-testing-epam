@@ -8,18 +8,6 @@ class DoctorsPage extends BasePage {
   get moduleTitle() {
     return $('.module-title');
   }
-
-  get addNewDoctorButton() {
-    return $('button=Add New Doctor');
-  }
-
-  get doctorCards() {
-    return $$('.specialist-item');
-  }
-
-  doctorCard(name) {
-    return $(`//div[contains(@class, "specialist-item") and contains(., "${name}")]`);
-  }
 }
 
 module.exports = DoctorsPage;

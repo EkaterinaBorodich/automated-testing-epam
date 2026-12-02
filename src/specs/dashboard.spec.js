@@ -1,4 +1,4 @@
-const { dashboardPage, doctorsPage } = require('../po/pages');
+const { dashboardPage, doctorsPage} = require('../po/pages');
 
 describe('Dashboard page', () => {
   beforeEach(async () => {
@@ -14,5 +14,14 @@ describe('Dashboard page', () => {
     await dashboardPage.sideMenu.item('doctors').click();
 
     await expect(browser).toHaveUrl(expect.stringContaining('#/doctors'));
+     await expect(doctorsPage.moduleTitle).toHaveText('DOCTORS LIST');
+  });
+
+  it('should highlight only the menu item of the opened page', async () => {
+    await dashboardPage.sideMenu.item('patients').click();
+
+    await expect(browser).toHaveUrl(expect.stringContaining('#/patients'));
+    await expect(dashboardPage.sideMenu.item('patients')).toHaveElementClass('active-item');
+    await expect(dashboardPage.sideMenu.activeItems).toBeElementsArrayOfSize(1);
   });
 });

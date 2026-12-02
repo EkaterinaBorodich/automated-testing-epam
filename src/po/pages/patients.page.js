@@ -17,6 +17,10 @@ class PatientsPage extends BasePage {
     return $$('.e-grid .e-row');
   }
 
+  get noRecordsMessage() {
+    return $('//td[text()="No records to display"]');
+  }
+
   async searchFor(name) {
     await this.searchInput.setValue(name);
     await browser.keys('Enter');

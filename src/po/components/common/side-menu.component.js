@@ -8,6 +8,10 @@ class SideMenuComponent extends BaseComponent {
   item(name) {
     return this.rootEl.$(`[routerlink="/${name.toLowerCase()}"]`);
   }
+
+  get activeItems() {
+    return this.rootEl.$$('.active-item');
+  }
 }
 
 module.exports = SideMenuComponent;
