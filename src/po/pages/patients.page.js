@@ -5,10 +5,6 @@ class PatientsPage extends BasePage {
     super('patients');
   }
 
-  get moduleTitle() {
-    return $('.module-title');
-  }
-
   get searchInput() {
     return $('#schedule_searchbar');
   }
