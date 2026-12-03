@@ -9,6 +9,10 @@ class SideMenuComponent extends BaseComponent {
     return this.rootEl.$(`[routerlink="/${name.toLowerCase()}"]`);
   }
 
+  async navigateTo(name) {
+    await this.item(name).click();
+  }
+
   get activeItems() {
     return this.rootEl.$$('.active-item');
   }
