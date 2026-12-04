@@ -7,10 +7,6 @@ class SchedulePage extends BasePage {
     super('calendar'); 
     this.toolbar = new ScheduleToolbarComponent(); 
   }
-
-  get monthView() {
-    return $('.e-month-view');
-  }
 }
 
 module.exports = SchedulePage;
