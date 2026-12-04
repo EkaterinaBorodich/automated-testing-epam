@@ -7,10 +7,6 @@ class BasePage {
     this.sideMenu = new SideMenuComponent();
   }
 
-  get moduleTitle() {
-    return $('.module-title');
-  }
-
   async open() {
     await browser.url(`#/${this.url}`);
   }
