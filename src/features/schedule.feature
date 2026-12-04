@@ -1,6 +1,6 @@
 Feature: Schedule
 
-Scenario Outline: The calendar can be shown in <section> view
+Scenario Outline: The calendar can be shown in <view> view
     Given I am on the calendar
     When I switch the calendar to "<view>" view
     Then the "<view>" view is selected
